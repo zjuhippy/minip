@@ -1,0 +1,66 @@
+<view class="container">
+  <view class="header">
+    <text class="title">找个地方碰头</text>
+    <text class="subtitle">输入多个地址（仅限上海市），找到最佳会面地点</text>
+  </view>
+
+  <view class="address-list">
+    <view class="address-item" wx:for="{{addresses}}" wx:key="index">
+      <view class="address-input-wrapper">
+        <text class="address-label">地址{{index + 1}}</text>
+        <input 
+          class="address-input" 
+          placeholder="输入小区名、路口或地铁站"
+          value="{{item}}"
+          bindinput="onAddressInput"
+          data-index="{{index}}"
+        />
+        <view 
+          class="delete-btn {{index === 0 ? 'hidden' : ''}}" 
+          wx:if="{{addresses.length > 1}}"
+          bindtap="onDeleteAddress"
+          data-index="{{index}}"
+        >
+          <text>×</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="add-btn-wrapper">
+    <button 
+      class="add-btn" 
+      wx:if="{{addresses.length < 10}}"
+      bindtap="onAddAddress"
+    >
+      + 添加地址
+    </button>
+  </view>
+
+  <view class="submit-section">
+    <button 
+      class="submit-btn {{loading ? 'disabled' : ''}}" 
+      bindtap="onSubmit"
+      disabled="{{loading}}"
+    >
+      {{loading ? '正在分析...' : '提交推荐'}}
+    </button>
+  </view>
+
+  <view class="result-section" wx:if="{{result}}">
+    <view class="result-header">
+      <text class="result-title">推荐结果</text>
+      <text class="copy-link" bindtap="onCopyResult">复制</text>
+    </view>
+    <view class="result-content">
+      <text>{{result}}</text>
+    </view>
+  </view>
+
+  <view class="tips">
+    <text class="tips-title">💡 使用提示</text>
+    <text class="tips-text">• 支持最多输入10个地址</text>
+    <text class="tips-text">• 地址越精确，推荐越准确</text>
+    <text class="tips-text">• 点击+号添加更多地址</text>
+  </view>
+</view>

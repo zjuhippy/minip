@@ -1,0 +1,155 @@
+<!--pages/game/game.wxml-->
+<view class="container">
+  <!-- 顶部状态栏 -->
+  <view class="status-bar">
+    <text class="message">{{message}}</text>
+    <text class="turn-info" wx:if="{{gameState === 'playing'}}">
+      {{currentTurn === 'player' ? '你的回合' : '敌方回合'}}
+    </text>
+  </view>
+
+  <!-- 游戏主区域 -->
+  <view class="game-area">
+    
+    <!-- 部署阶段 -->
+    <view class="setup-phase" wx:if="{{gameState === 'setup'}}">
+      <!-- 船只选择区域 -->
+      <view class="ship-selector">
+        <view class="selector-title">部署舰队</view>
+        <view class="ship-list">
+          <view 
+            class="ship-item {{item.id === selectedShip.id ? 'selected' : ''}} {{item.deployed ? 'deployed' : ''}}"
+            wx:for="{{shipsToDeploy}}"
+            wx:key="id"
+            bindtap="selectShip"
+            data-ship-id="{{item.id}}"
+          >
+            <view class="ship-name">{{item.name}}</view>
+            <view class="ship-info">{{item.size}}格 {{item.deployed ? '✓' : '待部署'}}</view>
+          </view>
+        </view>
+        <button class="direction-btn" bindtap="toggleDirection">
+          方向：{{shipDirection === 'horizontal' ? '水平' : '垂直'}}
+        </button>
+      </view>
+
+      <!-- 玩家的网格 -->
+      <view class="grid-section">
+        <view class="grid-title">你的海域 (10x10)</view>
+        <view class="grid-container player-grid">
+          <view class="grid-header">
+            <view class="header-cell"></view>
+            <view class="header-cell" wx:for="{{['A','B','C','D','E','F','G','H','I','J']}}" wx:key="*this">{{item}}</view>
+          </view>
+          <view class="grid-row" wx:for="{{grid}}" wx:for-index="row" wx:key="row">
+            <view class="row-number">{{row + 1}}</view>
+            <view 
+              class="cell {{cell.hasShip ? 'has-ship' : ''}}"
+              wx:for="{{item}}"
+              wx:for-item="cell"
+              wx:for-index="col"
+              wx:key="col"
+              bindtap="placeShip"
+              data-row="{{row}}"
+              data-col="{{col}}"
+            >
+              <view class="cell-content"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 游戏进行中/结束 -->
+    <view class="battle-phase" wx:if="{{gameState === 'playing' || gameState === 'ended'}}">
+      <!-- 敌方网格 -->
+      <view class="grid-section">
+        <view class="grid-title">敌方海域 (点击攻击)</view>
+        <view class="grid-container enemy-grid">
+          <view class="grid-header">
+            <view class="header-cell"></view>
+            <view class="header-cell" wx:for="{{['A','B','C','D','E','F','G','H','I','J']}}" wx:key="*this">{{item}}</view>
+          </view>
+          <view class="grid-row" wx:for="{{grid}}" wx:for-index="row" wx:key="row">
+            <view class="row-number">{{row + 1}}</view>
+            <view 
+              class="cell {{cell.enemyHit ? 'hit' : ''}} {{cell.enemyMiss ? 'miss' : ''}} {{currentTurn === 'player' ? 'attackable' : ''}}"
+              wx:for="{{item}}"
+              wx:for-item="cell"
+              wx:for-index="col"
+              wx:key="col"
+              bindtap="playerAttack"
+              data-row="{{row}}"
+              data-col="{{col}}"
+            >
+              <view class="cell-content">
+                <text class="hit-mark" wx:if="{{cell.enemyHit}}">×</text>
+                <text class="miss-mark" wx:if="{{cell.enemyMiss}}">○</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 玩家网格 -->
+      <view class="grid-section">
+        <view class="grid-title">你的海域</view>
+        <view class="grid-container player-grid">
+          <view class="grid-header">
+            <view class="header-cell"></view>
+            <view class="header-cell" wx:for="{{['A','B','C','D','E','F','G','H','I','J']}}" wx:key="*this">{{item}}</view>
+          </view>
+          <view class="grid-row" wx:for="{{grid}}" wx:for-index="row" wx:key="row">
+            <view class="row-number">{{row + 1}}</view>
+            <view 
+              class="cell {{cell.hasShip ? 'has-ship' : ''}} {{cell.isHit ? 'hit' : ''}} {{cell.isMiss ? 'miss' : ''}}"
+              wx:for="{{item}}"
+              wx:for-item="cell"
+              wx:for-index="col"
+              wx:key="col"
+            >
+              <view class="cell-content">
+                <text class="hit-mark" wx:if="{{cell.isHit}}">×</text>
+                <text class="miss-mark" wx:if="{{cell.isMiss}}">○</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 船只状态 -->
+      <view class="ship-status">
+        <view class="status-title">舰队状态</view>
+        <view class="player-ships">
+          <view class="ship-status-item" wx:for="{{playerShips}}" wx:key="id">
+            <text class="ship-status-name">{{item.name}}</text>
+            <text class="ship-status-hits">
+              {{item.hits}}/{{item.size}} 命中
+              {{item.hits >= item.size ? '(已沉)' : ''}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-buttons">
+    <button class="btn-back" bindtap="backToHome">返回首页</button>
+    <button class="btn-restart" bindtap="restartGame">重新开始</button>
+  </view>
+
+  <!-- 游戏结束弹窗 -->
+  <view class="modal-overlay" wx:if="{{gameState === 'ended'}}">
+    <view class="modal">
+      <view class="modal-title">
+        {{winner === 'player' ? '🎉 胜利！' : '😔 失败'}}
+      </view>
+      <view class="modal-content">{{message}}</view>
+      <view class="modal-buttons">
+        <button class="modal-btn" bindtap="restartGame">再来一局</button>
+        <button class="modal-btn secondary" bindtap="backToHome">返回首页</button>
+      </view>
+    </view>
+  </view>
+</view>

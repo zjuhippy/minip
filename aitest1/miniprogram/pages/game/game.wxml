@@ -1,0 +1,50 @@
+<!--pages/game/game.wxml-->
+<view class="container">
+  <view class="game-header">
+    <text class="game-title">五子棋</text>
+    <view class="player-info">
+      <text class="player-label">当前执子: </text>
+      <text class="player-{{currentPlayer}}">{{currentPlayer === 'black' ? '黑方' : '白方'}}</text>
+    </view>
+  </view>
+
+  <view class="game-board" bindtap="onBoardClick">
+    <view class="board-grid">
+      <view wx:for="{{board}}" wx:for-item="row" wx:for-index="rowIndex" class="board-row">
+        <view wx:for="{{row}}" wx:for-item="cell" wx:for-index="colIndex" 
+              class="board-cell" 
+              data-row="{{rowIndex}}" 
+              data-col="{{colIndex}}"
+              bindtap="onCellClick">
+          <view wx:if="{{cell === 1}}" class="stone stone-black"></view>
+          <view wx:if="{{cell === 2}}" class="stone stone-white"></view>
+          <view wx:if="{{lastMove.row === rowIndex && lastMove.col === colIndex}}" class="last-move"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="game-controls">
+    <button class="control-btn" bindtap="restartGame">重新开始</button>
+    <button class="control-btn" bindtap="undoMove">悔棋</button>
+    <button class="control-btn" bindtap="toggleForbidden">禁手: {{showForbidden ? '开启' : '关闭'}}</button>
+  </view>
+
+  <view class="game-status" wx:if="{{gameStatus !== 'playing'}}">
+    <view class="status-overlay">
+      <text class="status-text">{{gameStatusText}}</text>
+      <button class="status-btn" bindtap="restartGame">再来一局</button>
+    </view>
+  </view>
+
+  <view class="score-board">
+    <view class="score-item">
+      <text class="score-label">黑方胜利</text>
+      <text class="score-value">{{scores.black}}</text>
+    </view>
+    <view class="score-item">
+      <text class="score-label">白方胜利</text>
+      <text class="score-value">{{scores.white}}</text>
+    </view>
+  </view>
+</view>

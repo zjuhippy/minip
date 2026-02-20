@@ -1,0 +1,384 @@
+/* pages/game/game.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+/* 状态栏 */
+.status-bar {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20rpx 30rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.message {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.turn-info {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 游戏区域 */
+.game-area {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 20rpx;
+}
+
+/* 部署阶段 */
+.setup-phase {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.ship-selector {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.selector-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.ship-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.ship-item {
+  background: #f5f5f5;
+  padding: 20rpx 30rpx;
+  border-radius: 12rpx;
+  min-width: 200rpx;
+  text-align: center;
+  transition: all 0.3s;
+  border: 2rpx solid transparent;
+}
+
+.ship-item.selected {
+  background: #667eea;
+  color: white;
+  transform: scale(1.05);
+}
+
+.ship-item.deployed {
+  background: #4caf50;
+  color: white;
+  opacity: 0.7;
+}
+
+.ship-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.ship-info {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.direction-btn {
+  width: 100%;
+  background: #667eea;
+  color: white;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+/* 战斗阶段 */
+.battle-phase {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+/* 网格区域 */
+.grid-section {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.grid-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+  max-width: 650rpx;
+  margin: 0 auto;
+}
+
+.grid-header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10rpx;
+}
+
+.header-cell {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #666;
+  background: #f5f5f5;
+  border-radius: 4rpx;
+}
+
+.header-cell:first-child {
+  width: 30rpx;
+  background: transparent;
+}
+
+.grid-row {
+  display: flex;
+  gap: 2rpx;
+  justify-content: center;
+}
+
+.row-number {
+  width: 30rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  color: #999;
+  margin-right: 5rpx;
+}
+
+.cell {
+  width: 56rpx;
+  height: 56rpx;
+  background: #e3f2fd;
+  border-radius: 6rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.player-grid .cell {
+  background: #e3f2fd;
+}
+
+.enemy-grid .cell {
+  background: #fce4ec;
+}
+
+.enemy-grid .cell.attackable {
+  cursor: pointer;
+}
+
+.enemy-grid .cell.attackable:active {
+  transform: scale(0.95);
+}
+
+.cell.has-ship {
+  background: #1976d2;
+  border: 2rpx solid #0d47a1;
+}
+
+.cell.hit {
+  background: #f44336;
+  border: 2rpx solid #d32f2f;
+}
+
+.cell.miss {
+  background: #e0e0e0;
+  border: 2rpx solid #bdbdbd;
+}
+
+.cell-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hit-mark {
+  color: white;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.miss-mark {
+  color: #757575;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+/* 船只状态 */
+.ship-status {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.status-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.player-ships {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.ship-status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+}
+
+.ship-status-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.ship-status-hits {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 底部按钮 */
+.bottom-buttons {
+  display: flex;
+  gap: 20rpx;
+  padding-top: 10rpx;
+}
+
+.btn-back,
+.btn-restart {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.btn-back {
+  background: #757575;
+  color: white;
+}
+
+.btn-restart {
+  background: #4caf50;
+  color: white;
+}
+
+/* 弹窗 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  width: 85%;
+  max-width: 600rpx;
+  border-radius: 20rpx;
+  padding: 50rpx 40rpx;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100rpx);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30rpx;
+  color: #333;
+}
+
+.modal-content {
+  font-size: 28rpx;
+  color: #666;
+  text-align: center;
+  margin-bottom: 40rpx;
+  line-height: 1.6;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 20rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  background: #667eea;
+  color: white;
+}
+
+.modal-btn.secondary {
+  background: #757575;
+}

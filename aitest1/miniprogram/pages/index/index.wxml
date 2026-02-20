@@ -1,0 +1,70 @@
+<!--index.wxml-->
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <view class="title-section">
+      <text class="game-title">五子棋游戏</text>
+      <text class="game-subtitle">经典策略对战游戏</text>
+    </view>
+
+    <view class="game-preview">
+      <view class="preview-board">
+        <view class="preview-row">
+          <view class="preview-cell"><view class="preview-stone preview-black"></view></view>
+          <view class="preview-cell"></view>
+          <view class="preview-cell"><view class="preview-stone preview-white"></view></view>
+          <view class="preview-cell"></view>
+          <view class="preview-cell"></view>
+        </view>
+        <view class="preview-row">
+          <view class="preview-cell"></view>
+          <view class="preview-cell"><view class="preview-stone preview-white"></view></view>
+          <view class="preview-cell"><view class="preview-stone preview-black"></view></view>
+          <view class="preview-cell"></view>
+          <view class="preview-cell"><view class="preview-stone preview-black"></view></view>
+        </view>
+        <view class="preview-row">
+          <view class="preview-cell"><view class="preview-stone preview-white"></view></view>
+          <view class="preview-cell"><view class="preview-stone preview-black"></view></view>
+          <view class="preview-cell"></view>
+          <view class="preview-cell"></view>
+          <view class="preview-cell"></view>
+        </view>
+        <view class="preview-row">
+          <view class="preview-cell"></view>
+          <view class="preview-cell"></view>
+          <view class="preview-cell"></view>
+          <view class="preview-cell"><view class="preview-stone preview-white"></view></view>
+          <view class="preview-cell"></view>
+        </view>
+        <view class="preview-row">
+          <view class="preview-cell"></view>
+          <view class="preview-cell"></view>
+          <view class="preview-cell"></view>
+          <view class="preview-cell"></view>
+          <view class="preview-cell"><view class="preview-stone preview-black"></view></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="rules-section">
+      <text class="section-title">游戏规则</text>
+      <view class="rule-item">
+        <text class="rule-number">1</text>
+        <text class="rule-text">黑先白后，双方轮流下子</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-number">2</text>
+        <text class="rule-text">任一方先形成五子连线即获胜</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-number">3</text>
+        <text class="rule-text">支持悔棋和禁手规则</text>
+      </view>
+    </view>
+
+    <view class="action-section">
+      <button class="start-btn" bindtap="startGame">开始游戏</button>
+      <button class="info-btn" bindtap="showMoreInfo">了解更多</button>
+    </view>
+  </view>
+</scroll-view>

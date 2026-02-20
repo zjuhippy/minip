@@ -1,0 +1,9 @@
+{
+  "name": "deepseek",
+  "version": "1.0.0",
+  "description": "调用DeepSeek AI生成地铁站推荐",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

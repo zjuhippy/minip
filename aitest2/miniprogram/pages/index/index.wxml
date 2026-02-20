@@ -1,0 +1,74 @@
+<!--index.wxml-->
+<view class="container">
+  <view class="game-header">
+    <view class="game-title">⚓ 海战棋 Battleship</view>
+    <view class="game-subtitle">经典策略对抗桌游</view>
+  </view>
+
+  <view class="game-intro">
+    <view class="intro-title">游戏规则</view>
+    <view class="intro-item">🎯 在10x10网格上部署5艘船只</view>
+    <view class="intro-item">⚔️ 轮流攻击对方坐标进行战斗</view>
+    <view class="intro-item">💥 击中敌舰为"命中"，否则为"未命中"</view>
+    <view class="intro-item">🏆 率先击沉对方所有舰船者获胜</view>
+  </view>
+
+  <view class="ship-types">
+    <view class="types-title">舰船类型</view>
+    <view class="ship-card">
+      <view class="ship-icon">🚢</view>
+      <view class="ship-info">
+        <view class="ship-name">航母 - 5格</view>
+        <view class="ship-desc">最大的战舰，难以击沉</view>
+      </view>
+    </view>
+    <view class="ship-card">
+      <view class="ship-icon">⛵</view>
+      <view class="ship-info">
+        <view class="ship-name">战列舰 - 4格</view>
+        <view class="ship-desc">主力战舰，火力强劲</view>
+      </view>
+    </view>
+    <view class="ship-card">
+      <view class="ship-icon">🚤</view>
+      <view class="ship-info">
+        <view class="ship-name">巡洋舰/潜艇 - 3格</view>
+        <view class="ship-desc">灵活机动，隐蔽性强</view>
+      </view>
+    </view>
+    <view class="ship-card">
+      <view class="ship-icon">🛥️</view>
+      <view class="ship-info">
+        <view class="ship-name">驱逐舰 - 2格</view>
+        <view class="ship-desc">小型快速，难被发现</view>
+      </view>
+    </view>
+  </view>
+
+  <button class="start-btn" bindtap="startGame">开始游戏</button>
+
+  <view class="power" wx:key="title" wx:for="{{powerList}}" wx:for-item="power" wx:if="{{false}}">
+    <view class="power_info" data-index="{{index}}" data-type="{{ power.type }}" bindtap="onClickPowerInfo">
+      <view class="power_info_text">
+        <view class="power_info_text_title">
+          {{power.title}}
+          <view class="power_info_text_tag" wx:if="{{power.tag}}">{{power.tag}}</view>
+        </view>
+        <view class="power_info_text_tip">{{power.tip}}</view>
+      </view>
+      <image wx:if="{{!power.showItem && power.item.length}}" class="power_info_more" src="../../images/arrow.svg"></image>
+      <image wx:if="{{power.showItem && power.item.length}}" class="power_info_less" src="../../images/arrow.svg"></image>
+      <image wx:if="{{!power.item.length}}" class="power_item_icon" src="../../images/arrow.svg"></image>
+    </view>
+    <view wx:if="{{power.showItem}}">
+      <view wx:key="title" wx:for="{{power.item}}">
+        <view class="line"></view>
+        <view class="power_item" bindtap="jumpPage" data-type="{{ item.type }}" data-page="{{item.page}}">
+          <view class="power_item_title">{{item.title}}</view>
+          <image class="power_item_icon" src="../../images/arrow.svg"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+  <cloud-tip-modal showTipProps="{{showTip}}" title="{{title}}" content="{{content}}"></cloud-tip-modal>
+</view>
